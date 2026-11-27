@@ -7,6 +7,9 @@ import com.isworkshop.gruereborn.registry.ModEntities;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 @Mod(GrueReborn.MOD_ID)
 public final class GrueReborn {
@@ -17,8 +20,8 @@ public final class GrueReborn {
         modBus.addListener(GrueNetworking::registerPayloads);
         GrueConfig.load();
 
-        NeoForge.EVENT_BUS.addListener(GrueGameEvents::onPlayerTick);
-        NeoForge.EVENT_BUS.addListener(GrueGameEvents::onPlayerLoggedOut);
-        NeoForge.EVENT_BUS.addListener(GrueGameEvents::onServerStopping);
+        NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post event) -> GrueGameEvents.onPlayerTick(event.getEntity()));
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent event) -> GrueGameEvents.onPlayerLoggedOut(event.getEntity()));
+        NeoForge.EVENT_BUS.addListener((ServerStoppingEvent event) -> GrueGameEvents.onServerStopping(event.getServer()));
     }
 }

@@ -34,4 +34,17 @@ On Windows, run `gradlew.bat build`. The Gradle output JAR is produced under `bu
 
 ## GitHub Actions
 
-The build workflow runs on pushes and pull requests and can also be started manually. Download the NeoForge JAR from the run's **Artifacts** section.
+The build workflow runs on pushes and pull requests and can also be started manually. The run's **Artifacts** section contains separate JARs for NeoForge 1.21.1 and Forge 1.20.1.
+
+## Forge 1.20.1
+
+Use JDK 17 and the wrapper in `forge-1.20.1`:
+
+```sh
+cd forge-1.20.1
+./gradlew build
+```
+
+On Windows, use `gradlew.bat build` from that directory. The installable, reobfuscated JAR is under `forge-1.20.1/build/libs/`.
+
+The Forge build compiles the same gameplay sources as NeoForge, plus its own loader and Minecraft API adapters. The exclusion list in `forge-1.20.1/build.gradle` maps those adapters to the corresponding shared source paths. The mod version comes from the root `gradle.properties`.

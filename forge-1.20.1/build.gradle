@@ -1,0 +1,80 @@
+plugins {
+    id 'java-library'
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+
+def rootProperties = new Properties()
+file('../gradle.properties').withReader('UTF-8') { rootProperties.load(it) }
+
+group = rootProperties.mod_group_id
+version = rootProperties.mod_version
+base.archivesName = 'grue-reborn-forge'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+    copyIdeResources = true
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            mods {
+                grue_reborn {
+                    source sourceSets.main
+                }
+            }
+        }
+        client {}
+        server { args '--nogui' }
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+}
+
+// Use the production gameplay sources, with explicit replacements for version-specific classes.
+def stageSharedJava = tasks.register('stageSharedJava', Sync) {
+    from('../src/main/java') {
+        exclude(
+                '**/GrueReborn.java',
+                '**/client/GrueClientEvents.java',
+                '**/client/GrueClientHudEvents.java',
+                '**/compat/CompatActions.java',
+                '**/damage/GrueDeathMessageTypes.java',
+                '**/entity/GrueEntity.java',
+                '**/network/GrueNetworking.java',
+                '**/network/GrueOverlayPayload.java',
+                '**/registry/ModEntities.java'
+        )
+    }
+    into(layout.buildDirectory.dir('generated/grueSharedJava'))
+}
+
+sourceSets.main.java.srcDir(stageSharedJava)
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    from('../src/main/resources') {
+        exclude 'META-INF/enumextensions.json', 'data/grue_reborn/damage_type/grue.json'
+    }
+    def metadata = [
+            mod_version: rootProperties.mod_version,
+            mod_license: rootProperties.mod_license,
+            mod_description: rootProperties.mod_description,
+            mod_authors: rootProperties.mod_authors,
+            forge_version_range: forge_version_range,
+            minecraft_version: minecraft_version
+    ]
+    inputs.properties(metadata)
+    filesMatching('META-INF/mods.toml') { expand(metadata) }
+}
+
+tasks.named('jar', Jar).configure {
+    archiveFileName = "grue-reborn-${version}-forge-${minecraft_version}.jar"
+    from('../LICENSE')
+    finalizedBy 'reobfJar'
+}

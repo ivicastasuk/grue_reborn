@@ -1,5 +1,6 @@
 package com.isworkshop.gruereborn.client.hud;
 
+import com.isworkshop.gruereborn.compat.CompatActions;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -7,7 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 public final class GrueOverlayRenderer {
-    private static final ResourceLocation OVERLAY_FONT = ResourceLocation.fromNamespaceAndPath("minecraft", "uniform");
+    private static final ResourceLocation OVERLAY_FONT = CompatActions.resourceId("minecraft", "uniform");
     private static volatile OverlayState active;
 
     private GrueOverlayRenderer() {

@@ -1,5 +1,6 @@
 package com.isworkshop.gruereborn.client.model;
 
+import com.isworkshop.gruereborn.compat.CompatActions;
 import com.isworkshop.gruereborn.GrueReborn;
 import com.isworkshop.gruereborn.entity.GrueEntity;
 import net.minecraft.client.model.HierarchicalModel;
@@ -16,7 +17,7 @@ import net.minecraft.util.Mth;
 /** Tall, narrow, intentionally unnatural humanoid silhouette for the Grue. */
 public final class GrueModel extends HierarchicalModel<GrueEntity> {
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
-            ResourceLocation.fromNamespaceAndPath(GrueReborn.MOD_ID, "grue"),
+            CompatActions.resourceId(GrueReborn.MOD_ID, "grue"),
             "main"
     );
 

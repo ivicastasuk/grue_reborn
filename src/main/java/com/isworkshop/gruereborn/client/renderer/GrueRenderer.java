@@ -1,5 +1,6 @@
 package com.isworkshop.gruereborn.client.renderer;
 
+import com.isworkshop.gruereborn.compat.CompatActions;
 import com.isworkshop.gruereborn.GrueReborn;
 import com.isworkshop.gruereborn.client.model.GrueModel;
 import com.isworkshop.gruereborn.entity.GrueEntity;
@@ -9,7 +10,7 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 
 public final class GrueRenderer extends MobRenderer<GrueEntity, GrueModel> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(
+    private static final ResourceLocation TEXTURE = CompatActions.resourceId(
             GrueReborn.MOD_ID,
             "textures/entity/grue.png"
     );

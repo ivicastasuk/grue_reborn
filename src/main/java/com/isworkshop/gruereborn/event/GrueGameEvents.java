@@ -9,11 +9,10 @@ import com.isworkshop.gruereborn.grue.GrueController;
 import com.isworkshop.gruereborn.grue.ManifestationController;
 import com.isworkshop.gruereborn.network.GrueNetworking;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.minecraft.world.entity.player.Player;
 
 import java.util.Map;
 import java.util.UUID;
@@ -28,8 +27,8 @@ public final class GrueGameEvents {
     private GrueGameEvents() {
     }
 
-    public static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) {
+    public static void onPlayerTick(Player entity) {
+        if (!(entity instanceof ServerPlayer player)) {
             return;
         }
 
@@ -101,8 +100,8 @@ public final class GrueGameEvents {
         }
     }
 
-    public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) {
+    public static void onPlayerLoggedOut(Player entity) {
+        if (!(entity instanceof ServerPlayer player)) {
             return;
         }
 
@@ -113,8 +112,8 @@ public final class GrueGameEvents {
     }
 
 
-    public static void onServerStopping(ServerStoppingEvent event) {
-        for (ServerPlayer player : event.getServer().getPlayerList().getPlayers()) {
+    public static void onServerStopping(MinecraftServer server) {
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             PlayerDarknessState state = STATES.get(player.getUUID());
             if (state != null) {
                 cleanupPlayerThreat(player, state);

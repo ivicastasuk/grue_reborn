@@ -1,15 +1,17 @@
 # Grue Reborn 1.1.1
 
-Grue Reborn is an independent clean-room NeoForge reimagining of the classic darkness-predator concept. Stay in deep darkness too long and the Grue begins to notice you, stalk you, and eventually hunt you.
+Grue Reborn is an independent clean-room reimagining of the classic darkness-predator concept. Stay in deep darkness too long and the Grue begins to notice you, stalk you, and eventually hunt you.
 
 No source code, models, textures, sounds, or other assets from the original Grue mod are included.
 
-## Target platform
+## Supported platforms
 
-- Minecraft **1.21.1 only**
-- NeoForge **21.1.249 through 21.1.x**
-- Java **21**
-- ModDevGradle **2.0.146**
+| Minecraft | Modloader | Java |
+| --- | --- | --- |
+| 1.21.1 | NeoForge 21.1.249 through 21.1.x | 21 |
+| 1.20.1 | Forge 47.4.28 or later in the 47.x series | 17 |
+
+Use the JAR for your Minecraft version and modloader on both ends of a multiplayer connection. See [BUILDING.md](BUILDING.md) for the two build commands and GitHub Actions artifacts.
 
 ## Gameplay
 

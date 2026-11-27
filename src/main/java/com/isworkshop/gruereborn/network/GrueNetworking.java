@@ -10,7 +10,6 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.util.Locale;
 
 public final class GrueNetworking {
     private static final String CLIENT_HANDLER_CLASS =
@@ -62,36 +61,8 @@ public final class GrueNetworking {
     }
 
     public static void sendOverlayMessage(ServerPlayer player, ThreatPhase phase, String message) {
-        if (message == null || message.isBlank()) {
-            return;
+        if (message != null && !message.isBlank() && phase != ThreatPhase.DARK) {
+            PacketDistributor.sendToPlayer(player, new GrueOverlayPayload(message, GrueOverlaySettings.encode(phase)));
         }
-
-        int severity = switch (phase) {
-            case UNEASY -> 1;
-            case WATCHED -> 2;
-            case HUNTED -> 3;
-            case GRUE -> 4;
-            default -> 0;
-        };
-
-        if (severity == 0) {
-            return;
-        }
-
-        String settings = String.format(
-                Locale.ROOT,
-                "%d,%d,%d,%d,%.3f,%.3f,%d,%06X,%d",
-                severity,
-                GrueConfig.overlayDurationTicks(),
-                GrueConfig.overlayFadeInTicks(),
-                GrueConfig.overlayFadeOutTicks(),
-                GrueConfig.overlayScale(),
-                GrueConfig.overlayShakeStrength(),
-                GrueConfig.overlayVerticalOffset(),
-                GrueConfig.overlayTextColor(),
-                GrueConfig.overlayPanelAlpha()
-        );
-
-        PacketDistributor.sendToPlayer(player, new GrueOverlayPayload(message, settings));
     }
 }

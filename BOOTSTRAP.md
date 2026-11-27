@@ -1,6 +1,6 @@
 # Build bootstrap - Minecraft 1.21.1
 
-This project targets Minecraft **1.21.1 only** and is aligned with the official NeoForge 1.21.1 ModDevGradle MDK baseline.
+This guide covers the NeoForge build for Minecraft **1.21.1**. See [BUILDING.md](BUILDING.md) for the separate Forge 1.20.1 build.
 
 Current development versions:
 

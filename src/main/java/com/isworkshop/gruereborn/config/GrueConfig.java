@@ -1,5 +1,6 @@
 package com.isworkshop.gruereborn.config;
 
+import com.isworkshop.gruereborn.compat.CompatActions;
 import com.isworkshop.gruereborn.difficulty.DifficultyPreset;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
@@ -32,7 +33,7 @@ public final class GrueConfig {
     private static final int DEFAULT_ACTIVATION_MAX_Y = 64;
 
     private static volatile DimensionRules dimensionRules = new DimensionRules(
-            Set.of(ResourceLocation.withDefaultNamespace("overworld")), false, Set.of(), DEFAULT_ACTIVATION_MAX_Y
+            Set.of(CompatActions.resourceId("minecraft", "overworld")), false, Set.of(), DEFAULT_ACTIVATION_MAX_Y
     );
     private static volatile int triggerLightLevel = 2;
     private static volatile int safeLightLevel = 4;

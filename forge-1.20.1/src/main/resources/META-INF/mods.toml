@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="${mod_license}"
+
+[[mods]]
+modId="grue_reborn"
+version="${mod_version}"
+displayName="Grue Reborn"
+authors="${mod_authors}"
+description='''${mod_description}'''
+
+[[dependencies.grue_reborn]]
+modId="forge"
+mandatory=true
+versionRange="${forge_version_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.grue_reborn]]
+modId="minecraft"
+mandatory=true
+versionRange="[${minecraft_version}]"
+ordering="NONE"
+side="BOTH"
