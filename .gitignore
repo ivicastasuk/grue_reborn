@@ -1,0 +1,13 @@
+/.build-tools/
+/.gradle/
+/.idea/
+/.vs/
+/build/
+/dist/
+/run/
+/runs/
+/logs/
+*.iml
+.env
+.env.*
+/Izvestaj-Grue-Reborn.md

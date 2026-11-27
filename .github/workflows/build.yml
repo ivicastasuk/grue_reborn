@@ -1,0 +1,38 @@
+name: Build Grue Reborn
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  neoforge:
+    name: Minecraft 1.21.1 � NeoForge
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@017a9effdb900e5b5b2fddfb590a105619dca3c3 # v4.4.2
+      - name: Build the mod
+        run: ./gradlew --no-daemon build
+      - name: Prepare the installable JAR
+        shell: bash
+        run: |
+          mod_version=$(sed -n 's/^mod_version=//p' gradle.properties)
+          minecraft_version=$(sed -n 's/^minecraft_version=//p' gradle.properties)
+          mkdir -p dist
+          cp "build/libs/grue_reborn-${mod_version}.jar" "dist/grue-reborn-${mod_version}-neoforge-${minecraft_version}.jar"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grue-reborn-neoforge-1.21.1
+          path: dist/*.jar
+          if-no-files-found: error

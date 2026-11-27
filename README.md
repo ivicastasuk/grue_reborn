@@ -74,4 +74,3 @@ The helper copies the distributable mod JAR to `dist/`.
 ## License
 
 Grue Reborn source code and original project assets are provided under the license in `LICENSE`.
-

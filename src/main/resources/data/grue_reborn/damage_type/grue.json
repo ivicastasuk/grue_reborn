@@ -1,0 +1,7 @@
+{
+  "message_id": "grue_reborn.grue",
+  "scaling": "never",
+  "exhaustion": 0.0,
+  "effects": "hurt",
+  "death_message_type": "grue_reborn:grue"
+}
